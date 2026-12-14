@@ -21,4 +21,5 @@ sealed class Screen(val route: String) {
     data object Activaciones : Screen("activaciones")
     data object Activacion : Screen("activacion")
     data object Feriados : Screen("feriados")
+    data object Usuarios : Screen("usuarios")
 }

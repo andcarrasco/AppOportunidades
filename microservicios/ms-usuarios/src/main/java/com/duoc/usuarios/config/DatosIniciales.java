@@ -13,12 +13,15 @@ public class DatosIniciales {
     @Bean
     public CommandLineRunner cargarUsuarios(UsuarioRepository repository) {
         return args -> {
-            if (repository.count() > 0) {
-                return;
+            if (repository.count() == 0) {
+                repository.save(crear("Carla Demo", "ejecutivo@example.com", "Ejecutivo comercial", "Comercial"));
+                repository.save(crear("Rodrigo Demo", "supervisor@example.com", "Supervisor comercial", "Comercial"));
+                repository.save(crear("Valentina Demo", "activaciones@example.com", "Gestión de activaciones", "Activaciones"));
             }
-            repository.save(crear("Carla Demo", "ejecutivo@example.com", "Ejecutivo comercial", "Comercial"));
-            repository.save(crear("Rodrigo Demo", "supervisor@example.com", "Supervisor comercial", "Comercial"));
-            repository.save(crear("Valentina Demo", "activaciones@example.com", "Gestión de activaciones", "Activaciones"));
+            // El administrador se agrega aparte para que también aparezca en bases H2 que ya existían
+            if (!repository.existsByCorreo("admin@example.com")) {
+                repository.save(crear("Camila Demo", "admin@example.com", "Administrador", "Administración"));
+            }
         };
     }
 

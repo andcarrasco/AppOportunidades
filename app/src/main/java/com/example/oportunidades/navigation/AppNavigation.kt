@@ -6,6 +6,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
@@ -44,6 +45,8 @@ import com.example.oportunidades.ui.screen.QrScannerScreen
 import com.example.oportunidades.ui.screen.ResultadoScreen
 import com.example.oportunidades.ui.screen.ResumenOportunidadScreen
 import com.example.oportunidades.ui.screen.SeguimientoScreen
+import com.example.oportunidades.ui.screen.UsuariosScreen
+import com.example.oportunidades.viewmodel.AdminUsuariosViewModel
 import com.example.oportunidades.viewmodel.ActivacionViewModel
 import com.example.oportunidades.viewmodel.ContactoViewModel
 import com.example.oportunidades.viewmodel.EvidenciaViewModel
@@ -77,6 +80,7 @@ fun AppNavigation() {
     val qrViewModel: QrViewModel = viewModel()
     val activacionViewModel: ActivacionViewModel = viewModel()
     val feriadoViewModel: FeriadoViewModel = viewModel()
+    val adminUsuariosViewModel: AdminUsuariosViewModel = viewModel()
 
     val sesion by usuarioViewModel.estado.collectAsState()
     val entrada by navController.currentBackStackEntryAsState()
@@ -98,6 +102,7 @@ fun AppNavigation() {
         seguimientoViewModel.nuevo()
         resultadoViewModel.nuevo()
         activacionViewModel.nuevo()
+        adminUsuariosViewModel.limpiar()
         qrViewModel.clearResult()
         mainViewModel.navigateTo(
             Screen.Login,
@@ -149,21 +154,37 @@ fun AppNavigation() {
                 NavigationBar {
                     // El perfil de activaciones trabaja con su propia lista
                     val activaciones = sesion.perfil == Catalogos.ACTIVACIONES
-                    val destinos = listOf(
+                    // El administrador tiene su propia pestaña de usuarios y no usa Pendientes
+                    val admin = sesion.perfil == Catalogos.ADMINISTRADOR
+                    val destinos = if (admin) listOf(
+                        Screen.Home,
+                        Screen.Usuarios,
+                        Screen.Oportunidades,
+                        Screen.Feriados,
+                        Screen.Perfil
+                    ) else listOf(
                         Screen.Home,
                         if (activaciones) Screen.Activaciones else Screen.Oportunidades,
                         Screen.Pendientes,
                         Screen.Feriados,
                         Screen.Perfil
                     )
-                    val nombres = listOf(
+                    val nombres = if (admin) listOf(
+                        "Inicio", "Usuarios", "Oportunidades", "Feriados", "Perfil"
+                    ) else listOf(
                         "Inicio",
                         if (activaciones) "Activaciones" else "Oportunidades",
                         "Pendientes",
                         "Feriados",
                         "Perfil"
                     )
-                    val iconos = listOf(
+                    val iconos = if (admin) listOf(
+                        Icons.Default.Home,
+                        Icons.Default.Group,
+                        Icons.Default.Event,
+                        Icons.Default.DateRange,
+                        Icons.Default.Person
+                    ) else listOf(
                         Icons.Default.Home,
                         if (activaciones) Icons.Default.Campaign else Icons.Default.Event,
                         Icons.Default.Notifications,
@@ -274,6 +295,10 @@ fun AppNavigation() {
                     evidenciaViewModel,
                     mainViewModel
                 )
+            }
+
+            composable(Screen.Usuarios.route) {
+                UsuariosScreen(sesion.nombre, adminUsuariosViewModel)
             }
 
             composable(Screen.Feriados.route) {
