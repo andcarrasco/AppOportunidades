@@ -172,6 +172,24 @@ fun HomeScreen(
                             Text("Coordinar activaciones")
                         }
                     }
+
+                    Catalogos.ADMINISTRADOR -> {
+                        Text("Administra los usuarios de la app: crea cuentas, actívalas o elimínalas.")
+
+                        Button(
+                            onClick = { mainViewModel.navigateTo(Screen.Usuarios, singleTop = true) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Gestionar usuarios")
+                        }
+
+                        OutlinedButton(
+                            onClick = onLista,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Ver oportunidades (solo lectura)")
+                        }
+                    }
                 }
 
                 OutlinedButton(

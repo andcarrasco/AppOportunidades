@@ -1,11 +1,15 @@
 package com.example.oportunidades.model
 
 // Opciones que se muestran en los selectores de los formularios
-object Catalogos {
+object
+Catalogos {
     // Perfiles de usuario definidos en el caso
     const val EJECUTIVO = "Ejecutivo comercial"
     const val SUPERVISOR = "Supervisor comercial"
     const val ACTIVACIONES = "Gestión de activaciones"
+    const val ADMINISTRADOR = "Administrador"
+
+    val perfiles = listOf(EJECUTIVO, SUPERVISOR, ACTIVACIONES, ADMINISTRADOR)
 
     // Cuentas ficticias de prueba, una por perfil
     const val CLAVE_DEMO = "Demo2026"
@@ -13,7 +17,8 @@ object Catalogos {
     val usuariosDemo = listOf(
         Usuario(1, "Carla Demo", "ejecutivo@example.com", EJECUTIVO, "Comercial", "Santiago"),
         Usuario(2, "Rodrigo Demo", "supervisor@example.com", SUPERVISOR, "Comercial", "Santiago"),
-        Usuario(3, "Valentina Demo", "activaciones@example.com", ACTIVACIONES, "Activaciones", "Santiago")
+        Usuario(3, "Valentina Demo", "activaciones@example.com", ACTIVACIONES, "Activaciones", "Santiago"),
+        Usuario(4, "Camila Demo", "admin@example.com", ADMINISTRADOR, "Administración", "Santiago")
     )
 
     // Integrantes ficticios del equipo a los que se asigna una oportunidad

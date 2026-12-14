@@ -53,6 +53,7 @@ Usuario `sa`, clave vacia. Para reiniciar los datos, detener el servicio y borra
 | Carla Demo | ejecutivo@example.com | Demo2026 | Ejecutivo comercial | Comercial | Santiago |
 | Rodrigo Demo | supervisor@example.com | Demo2026 | Supervisor comercial | Comercial | Santiago |
 | Valentina Demo | activaciones@example.com | Demo2026 | Gestión de activaciones | Activaciones | Santiago |
+| Camila Demo | admin@example.com | Demo2026 | Administrador | Administración | Santiago |
 
 ## Endpoints de ms-usuarios (puerto 8081)
 

@@ -31,6 +31,7 @@ class UsuarioRepositoryTest : StringSpec({
 
         repo.loginSinConexion("supervisor@example.com", Catalogos.CLAVE_DEMO)?.perfil shouldBe "Supervisor comercial"
         repo.loginSinConexion("activaciones@example.com", Catalogos.CLAVE_DEMO)?.perfil shouldBe "Gestión de activaciones"
+        repo.loginSinConexion("admin@example.com", Catalogos.CLAVE_DEMO)?.perfil shouldBe "Administrador"
         repo.loginSinConexion("supervisor@example.com", "Incorrecta").shouldBeNull()
         repo.loginSinConexion("otro@example.com", Catalogos.CLAVE_DEMO).shouldBeNull()
     }
@@ -39,7 +40,8 @@ class UsuarioRepositoryTest : StringSpec({
         Catalogos.usuariosDemo.map { it.perfil } shouldBe listOf(
             Catalogos.EJECUTIVO,
             Catalogos.SUPERVISOR,
-            Catalogos.ACTIVACIONES
+            Catalogos.ACTIVACIONES,
+            Catalogos.ADMINISTRADOR
         )
     }
 })
